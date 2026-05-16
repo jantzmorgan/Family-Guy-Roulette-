@@ -1,0 +1,817 @@
+/* =======================
+   0. CUSTOM FONT
+======================= */
+
+@font-face {
+	font-family: "FamilyGuyFont";
+	src: url("Famig___.TTF") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+
+	/* Use this font for letters and symbols, but NOT numbers */
+	unicode-range:
+		U+0020-002F,
+		U+003A-0040,
+		U+0041-005A,
+		U+005B-0060,
+		U+0061-007A,
+		U+007B-007E;
+}
+
+/* =======================
+   1. GLOBAL RESET / APP FEEL
+======================= */
+
+* {
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+}
+
+html {
+	min-height: 100%;
+	overscroll-behavior: none;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0 auto;
+	padding: 20px;
+	max-width: 600px;
+	min-height: 100vh;
+	min-height: 100dvh;
+
+	background: linear-gradient(180deg,
+			#6fcaff 0%,
+			#9ddfff 34%,
+			#b9ecff 58%,
+			#8bd36b 100%);
+
+	color: #1f1f1f;
+
+	font-family: "FamilyGuyFont", "Arial Black", Impact, "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+	text-align: center;
+
+	overscroll-behavior: none;
+	touch-action: manipulation;
+
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.number-bold,
+.result-box,
+.favorite-card p,
+.library-card p,
+.recent-card,
+.episode-count-text {
+	font-weight: 900;
+}
+
+button,
+input,
+select {
+	font-family: inherit;
+}
+
+input,
+select {
+	-webkit-user-select: auto;
+	user-select: auto;
+}
+
+button {
+	background-color: #d62828;
+	color: white;
+
+	border: none;
+	border-radius: 18px;
+
+	padding: 16px 28px;
+
+	font-size: 22px;
+	font-weight: 900;
+
+	box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.25);
+	cursor: pointer;
+
+	touch-action: manipulation;
+}
+
+button:active {
+	transform: scale(0.97);
+}
+
+
+/* =======================
+   2. APP SHELL
+======================= */
+
+.app-shell {
+	width: 100%;
+	min-height: calc(100vh - 40px);
+	min-height: calc(100dvh - 40px);
+}
+
+
+/* =======================
+   3. HEADER
+======================= */
+
+.hero-header {
+	position: relative;
+
+	height: 155px;
+	margin: -20px -20px 0 -20px;
+
+	background:
+		radial-gradient(circle at 15% 34%, #ffffff 0 19px, transparent 20px),
+		radial-gradient(circle at 26% 31%, #ffffff 0 31px, transparent 32px),
+		radial-gradient(circle at 39% 35%, #ffffff 0 20px, transparent 21px),
+		radial-gradient(circle at 72% 30%, #ffffff 0 19px, transparent 20px),
+		radial-gradient(circle at 83% 28%, #ffffff 0 32px, transparent 33px),
+		radial-gradient(circle at 95% 33%, #ffffff 0 19px, transparent 20px),
+		linear-gradient(180deg, #61c5ff 0%, #98ddff 72%, #9ddfff 100%);
+
+	border-bottom: none;
+	box-shadow: none;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	overflow: hidden;
+}
+
+.hero-header::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+
+	height: 42px;
+
+	background: linear-gradient(180deg,
+			rgba(157, 223, 255, 0) 0%,
+			#9ddfff 100%);
+
+	pointer-events: none;
+}
+
+.hero-overlay {
+	position: relative;
+	z-index: 1;
+
+	width: 100%;
+	padding: 10px 14px;
+}
+
+h1 {
+	margin: 0;
+
+	color: #f4d03f;
+
+	font-size: 31px;
+	font-weight: 1000;
+	line-height: 0.95;
+	letter-spacing: 0.5px;
+
+	text-shadow:
+		2px 2px 0 #111111,
+		-1px -1px 0 #111111,
+		1px -1px 0 #111111,
+		-1px 1px 0 #111111;
+}
+
+.app-subtitle {
+	display: none;
+}
+
+
+/* =======================
+   4. APP
+======================= */
+
+.app {
+	width: 100%;
+}
+
+.card {
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: transparent;
+}
+
+
+/* =======================
+   5. PICKER
+======================= */
+
+.picker-section {
+	margin-top: 0;
+}
+
+.main-action-btn {
+	margin-top: 0;
+
+	background: linear-gradient(135deg, #d62828, #f04a3a);
+	border: 3px solid #9e1f1f;
+}
+
+.classic-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+
+	margin-top: 18px;
+
+	color: #154f2f;
+
+	font-size: 18px;
+	font-weight: 900;
+}
+
+.classic-toggle input {
+	width: 18px;
+	height: 18px;
+	accent-color: #f4d03f;
+}
+
+.open-current-btn {
+	display: block;
+
+	margin: 10px auto;
+
+	background: linear-gradient(135deg, #2457c5, #4f8cff);
+
+	border: 3px solid #163f9c;
+	box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.open-current-btn:active {
+	transform: scale(0.96);
+}
+
+
+/* =======================
+   6. RESULT BOX
+======================= */
+
+.result-box {
+	max-width: 500px;
+	min-height: 70px;
+
+	margin: 20px auto 15px auto;
+	padding: 20px;
+
+	background-color: #fff2b8;
+	color: #1f1f1f;
+
+	border: 4px solid #2f8f46;
+	border-radius: 18px;
+
+	font-size: 18px;
+	font-weight: 800;
+	line-height: 1.5;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.18);
+}
+
+.save-btn {
+	display: block;
+	margin: 15px auto;
+
+	background: linear-gradient(135deg, #f4b400, #f8d34f);
+	color: #1f1f1f;
+
+	border: 3px solid #b58200;
+}
+
+
+/* =======================
+   7. SECTION HEADERS
+======================= */
+
+.section-top h2 {
+	margin-bottom: 10px;
+
+	color: #154f2f;
+
+	font-size: 28px;
+	font-weight: 1000;
+
+	text-shadow: 2px 2px 0 white;
+}
+
+.section-top p {
+	margin-top: 0;
+	margin-bottom: 12px;
+
+	color: #154f2f;
+
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 1.4;
+}
+
+
+/* =======================
+   8. FAVORITES
+======================= */
+
+.favorites-section {
+	margin-top: 30px;
+	padding-bottom: 40px;
+}
+
+#favoritesList {
+	max-height: 400px;
+	overflow-y: auto;
+	padding-right: 4px;
+
+	-webkit-overflow-scrolling: touch;
+}
+
+.sort-buttons {
+	margin-top: 5px;
+	margin-bottom: 10px;
+}
+
+#sortRatingBtn,
+#sortSeasonBtn {
+	background-color: #f4b400;
+	color: #1f1f1f;
+
+	font-size: 15px;
+	padding: 10px 14px;
+	margin: 6px;
+
+	border-radius: 12px;
+	border: 3px solid #b58200;
+
+	box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.22);
+}
+
+
+/* =======================
+   9. FAVORITE CARDS
+======================= */
+
+.favorite-card {
+	background-color: #fff2b8;
+	border: 4px solid #2f8f46;
+	border-radius: 18px;
+
+	padding: 16px;
+	margin: 16px auto;
+	max-width: 500px;
+
+	box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.18);
+}
+
+.favorite-card h3 {
+	margin-top: 0;
+
+	color: #1f1f1f;
+
+	font-size: 22px;
+	font-weight: 1000;
+}
+
+.favorite-card p {
+	font-size: 16px;
+	font-weight: 800;
+}
+
+
+/* =======================
+   10. STARS / GOAT / SPECIAL TAGS
+======================= */
+
+.stars button {
+	background: none;
+	box-shadow: none;
+	padding: 4px;
+
+	font-size: 24px;
+	color: #111111;
+}
+
+.goat-btn {
+	display: block;
+
+	margin: 8px auto;
+	padding: 6px 16px;
+
+	font-size: 13px;
+	font-weight: 1000;
+
+	border-radius: 20px;
+
+	background: #d3d3d3;
+	color: #333333;
+
+	box-shadow: 0 4px 0 #a0a0a0;
+	border: none;
+}
+
+.goat-active {
+	background: linear-gradient(145deg, #f9c80e, #e6b800);
+	color: #1f1f1f;
+
+	box-shadow: 0 2px 0 #c9a200;
+	transform: translateY(2px);
+}
+
+.episode-type-tag,
+.special-tag,
+.movie-tag {
+	display: inline-block;
+
+	margin: 4px auto 8px auto;
+	padding: 5px 10px;
+
+	background: #2457c5;
+	color: white;
+
+	border-radius: 999px;
+
+	font-size: 12px;
+	font-weight: 1000;
+	letter-spacing: 0.3px;
+
+	box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.movie-tag {
+	background: #d62828;
+}
+
+.special-tag {
+	background: #7a3db8;
+}
+
+
+/* =======================
+   11. FAVORITE ACTIONS
+======================= */
+
+.favorite-actions {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+
+	margin-top: 6px;
+}
+
+.favorite-actions button {
+	width: 120px;
+	height: 45px;
+	padding: 0;
+
+	border: none;
+	border-radius: 20px;
+
+	color: white;
+
+	font-size: 16px;
+	font-weight: 1000;
+
+	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+}
+
+.open-fav-btn {
+	background-color: #2457c5;
+}
+
+.remove-btn {
+	background-color: #d62828;
+}
+
+
+/* =======================
+   12. RECENT
+======================= */
+
+.recent-section {
+	margin-top: 30px;
+	padding-bottom: 40px;
+}
+
+#recentList {
+	max-height: 400px;
+	overflow-y: auto;
+	padding-right: 4px;
+
+	-webkit-overflow-scrolling: touch;
+}
+
+.recent-card {
+	background-color: #ffffff;
+	border: 3px solid #2f8f46;
+	border-radius: 14px;
+
+	padding: 12px;
+	margin: 10px auto;
+	max-width: 500px;
+
+	color: #1f1f1f;
+
+	font-weight: 800;
+
+	box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.15);
+}
+
+#recentHint {
+	font-size: 14px;
+	color: #154f2f;
+	font-weight: 900;
+
+	margin-top: -5px;
+	margin-bottom: 10px;
+
+	animation: pulseHint 1.8s ease-in-out infinite;
+}
+
+
+/* =======================
+   13. ALL EPISODES LIBRARY
+======================= */
+
+.all-episodes-section {
+	margin-top: 30px;
+	padding-bottom: 40px;
+}
+
+.library-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	max-width: 500px;
+	margin: 0 auto 12px auto;
+}
+
+.library-controls input,
+.library-controls select {
+	width: 100%;
+
+	padding: 12px;
+
+	border: 3px solid #2f8f46;
+	border-radius: 14px;
+
+	background: white;
+	color: #1f1f1f;
+
+	font-size: 16px;
+	font-weight: 800;
+}
+
+.library-actions {
+	max-width: 500px;
+	margin: 0 auto 12px auto;
+}
+
+.library-actions button {
+	background-color: #f4b400;
+	color: #1f1f1f;
+
+	font-size: 15px;
+	padding: 10px 14px;
+
+	border-radius: 12px;
+	border: 3px solid #b58200;
+
+	box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.22);
+}
+
+.episode-count-text {
+	color: #154f2f;
+
+	font-size: 14px;
+	font-weight: 900;
+
+	margin-bottom: 10px;
+}
+
+.episode-library-list {
+	max-height: 500px;
+	overflow-y: auto;
+	padding-right: 4px;
+
+	-webkit-overflow-scrolling: touch;
+}
+
+.library-card {
+	background-color: #fff2b8;
+	border: 4px solid #2f8f46;
+	border-radius: 18px;
+
+	padding: 16px;
+	margin: 16px auto;
+	max-width: 500px;
+
+	box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.18);
+}
+
+.library-card h3 {
+	margin-top: 0;
+
+	color: #1f1f1f;
+
+	font-size: 22px;
+	font-weight: 1000;
+}
+
+.library-card p {
+	font-size: 16px;
+	font-weight: 800;
+}
+
+.library-actions-row {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+
+	margin-top: 10px;
+}
+
+.library-actions-row button {
+	width: 120px;
+	height: 45px;
+	padding: 0;
+
+	border-radius: 20px;
+
+	font-size: 16px;
+	font-weight: 1000;
+}
+
+.library-open-btn {
+	background-color: #2457c5;
+}
+
+.library-save-btn {
+	background-color: #f4b400;
+	color: #1f1f1f;
+}
+
+
+/* =======================
+   14. FOOTER
+======================= */
+
+footer {
+	margin-top: 20px;
+	padding-bottom: calc(20px + env(safe-area-inset-bottom));
+
+	color: #154f2f;
+
+	font-size: 12px;
+	font-weight: 800;
+	line-height: 1.4;
+}
+
+
+/* =======================
+   15. ANIMATIONS
+======================= */
+
+@keyframes pulseHint {
+	0% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+
+	50% {
+		transform: scale(1.05);
+		opacity: 1;
+	}
+
+	100% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+}
+
+@keyframes tapBounce {
+	0% {
+		transform: scale(1);
+	}
+
+	40% {
+		transform: scale(0.95);
+	}
+
+	70% {
+		transform: scale(1.05);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+.tap-bounce {
+	animation: tapBounce 0.25s ease;
+}
+
+
+/* =======================
+   16. DESKTOP VERSION
+======================= */
+
+@media (min-width: 700px) {
+	.hero-header {
+		max-width: 600px;
+		margin: -20px auto 0 auto;
+	}
+}
+
+@media (min-width: 900px) {
+	h1 {
+		font-size: 42px;
+		line-height: 0.95;
+	}
+
+	button {
+		font-size: 24px;
+		padding: 18px 36px;
+	}
+
+	.result-box {
+		max-width: 500px;
+		font-size: 22px;
+	}
+}
+
+/* =======================
+   PWA / iPHONE APP FEEL
+======================= */
+
+html,
+body {
+	width: 100%;
+	min-height: 100%;
+	overflow-x: hidden;
+	overscroll-behavior: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+html {
+	touch-action: manipulation;
+}
+
+body {
+	position: relative;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	overscroll-behavior-y: none;
+}
+
+.app-shell {
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding-bottom: env(safe-area-inset-bottom);
+	overflow-x: hidden;
+}
+
+button,
+a,
+label,
+.favorite-card,
+.library-card,
+.recent-card,
+.result-box {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	touch-action: manipulation;
+}
+
+input,
+textarea,
+select {
+	-webkit-user-select: text;
+	user-select: text;
+	-webkit-touch-callout: default;
+	font-size: 16px;
+}
+
+button {
+	touch-action: manipulation;
+}
+
+img {
+	-webkit-user-drag: none;
+	user-select: none;
+}
